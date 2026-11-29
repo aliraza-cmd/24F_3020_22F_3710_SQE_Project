@@ -30,7 +30,7 @@ def auth_index():
             else:
                 flash("Incorrect password for entered email account!", "red")
         else:
-            hashed_password = generate_password_hash(password, "SHA256")
+            hashed_password = generate_password_hash(password)
             name = email.split("@")[0][:18]
             user = User(
                 name = name,

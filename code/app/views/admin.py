@@ -177,7 +177,7 @@ def specific_user(member_type,id,email):
             user.email = email
 
             if password:
-                user.password = generate_password_hash(password, "SHA256")
+                user.password = generate_password_hash(password)
             
             db.session.commit()
             flash("User updated successfully", "green")
