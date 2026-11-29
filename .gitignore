@@ -1,21 +1,36 @@
+# Virtual Environment
+code/.venv/
 .venv/
-.env/
+env/
 venv/
 
-
-__pycache__/
+# Python Cache
+**/__pycache__/
 *.py[cod]
 *$py.class
 
-
+# Pytest & Coverage
 .pytest_cache/
+code/.pytest_cache/
 .coverage
 htmlcov/
 reports/
+code/reports/
 
-
+# Database files
 *.sqlite
 *.sqlite3
 *.db
+code/app/*.sqlite3
 
+# Local drivers
 drivers/
+code/drivers/
+
+# Personal notes (agar aap learnings.txt commit nahi karna chahte)
+learnings.txt
+
+# OS / Editor
+.vscode/
+.idea/
+.DS_Store

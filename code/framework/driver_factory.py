@@ -1,13 +1,11 @@
-"""Driver Factory implements the factory design pattern to instantiate and configure selenium webDriver instances (Chrome/firefox)."
-"""
-
+"""Driver Factory implements the factory design pattern to instantiate and configure selenium WebDriver instances (Chrome/firefox)."""
 
 from selenium import webdriver
-from selenium.wbdriver.chrome.options import Options as ChromeOptions
-from selenium.wbdriver.firefox.options import Options as FirefoxOption
-
+from selenium.webdriver.chrome.options import Options as ChromeOptions
+from selenium.webdriver.firefox.options import Options as FirefoxOptions
 
 from framework.config import BROWSER, HEADLESS
+
 
 class DriverFactory:
     """Factory class to generate configured WebDriver instances."""
@@ -20,24 +18,26 @@ class DriverFactory:
         if browser == "chrome":
             options = ChromeOptions()
             if is_headless:
-                options.add_argument("--headless=new") # bg me bina window k run krne k liye
-                options.add_argument("--no-sandbox")
-                option.add_argument("--disable-gpu")
-                option.add_argument("--window-size=1920,1080") # standard resolution
-                options.add_argument("--disable-notifications")
+                options.add_argument("--headless=new")  # Background me bina window k run krne k liye
+            options.add_argument("--no-sandbox")
+            options.add_argument("--disable-gpu")
+            options.add_argument("--window-size=1920,1080")  # Standard desktop resolution
+            options.add_argument("--disable-notifications")
 
-                driver = webdriver.Chrome(options=options)
-                driver.set_page_load_timeout(30)
-                return driver
+            driver = webdriver.Chrome(options=options)
+            driver.set_page_load_timeout(30)
+            return driver
+
         elif browser == "firefox":
             options = FirefoxOptions()
             if is_headless:
                 options.add_argument("-headless")
-                options.add_argument("--width=1920")
-                options.add_argument("--height=1080")
+            options.add_argument("--width=1920")
+            options.add_argument("--height=1080")
 
-                driver = webdriver.Firefox(options=options)
-                driver.set_page_load_timeout(30)
-                return driver
+            driver = webdriver.Firefox(options=options)
+            driver.set_page_load_timeout(30)
+            return driver
+
         else:
-            raise ValueError(f"Unsupported browser: '{browser}'. Supported: 'chorome', 'firefox'.")
+            raise ValueError(f"Unsupported browser: '{browser}'. Supported: 'chrome', 'firefox'.")
