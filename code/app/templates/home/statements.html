@@ -43,8 +43,7 @@
 
                 const amount = document.createElement("div")
                 amount.classList.add("amount")
-                amount.innerHTML = '&#8377';
-                amount.innerText += statement.amount;
+                amount.innerText = "Rs. " + statement.amount;
 
                 state.append(div_1,amount)
 
@@ -82,15 +81,15 @@
     <div class="details-e">
         <div class="part-d">
             <div class="head">Total Income</div>
-            <div class="money"><span>&#8377;</span><span>{{round(total_income,3)}}</span></div>
+            <div class="money"><span>Rs. </span><span>{{round(total_income,3)}}</span></div>
         </div>
         <div class="part-d">
             <div class="head">Total Expense</div>
-            <div class="money"><span>&#8377;</span><span>{{round(total_expense,3)}}</span></div>
+            <div class="money"><span>Rs. </span><span>{{round(total_expense,3)}}</span></div>
         </div>
         <div class="part-d">
             <div class="head">Current balance</div>
-            <div class="money"><span>&#8377;</span><span>{{round(current_balance,3)}}</span></div>
+            <div class="money"><span>Rs. </span><span>{{round(current_balance,3)}}</span></div>
         </div>
         <a href="{{ url_for('Home.download_statements') }}" class="part-d" style="display: flex;align-items: center;justify-content: center;">Download statements</a>
     </div>
@@ -112,7 +111,7 @@
                         <div class="desc">{{statement.desc}}</div>
                         <div class="at">{{statement.at}}</div>
                     </div>
-                    <div class="amount">&#8377;{{statement.amount}}</div>
+                    <div class="amount">Rs. {{statement.amount}}</div>
                 </a>
             {% endfor %}
             <button type="button" onclick="load_more(this)" class="btn" style="cursor: pointer; width: max-content; margin: 10px auto;">Load more</button>
