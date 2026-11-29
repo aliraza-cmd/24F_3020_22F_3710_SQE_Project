@@ -1,78 +1,202 @@
-@font-face {
-    font-family: "JosefinSans-Medium";
-    src: url("/static/fonts/JosefinSans-Medium.ttf");
-}
+/* ==========================================================================
+   Modern Fintech Professional Design System
+   Inspired by Stripe / Revolut / Linear Design Language
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
 
 :root {
-    --bg : #222;
-    --shade : #999;
-    --fg : rgb(0, 235, 90);
-    --fg1 : #fff;
-    --font : "JosefinSans-Medium";
-    --font-s : "JosefinSans-Medium";
+    /* Color Palette */
+    --bg-base: #0b0f19;
+    --bg-surface: #111827;
+    --bg-surface-elevated: #1f2937;
+    --bg-card: rgba(17, 24, 39, 0.75);
+    
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-glow: rgba(99, 102, 241, 0.25);
+    
+    --success: #10b981;
+    --success-bg: rgba(16, 185, 129, 0.12);
+    --danger: #ef4444;
+    --danger-bg: rgba(239, 68, 68, 0.12);
+    --warning: #f59e0b;
+    
+    --text-primary: #f9fafb;
+    --text-secondary: #9ca3af;
+    --text-muted: #6b7280;
+    
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-focus: rgba(99, 102, 241, 0.5);
+    
+    /* Typography */
+    --font: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+    
+    /* Radius & Shadows */
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+    --shadow-glow: 0 0 25px -5px var(--primary-glow);
+    
+    --transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-* {
-    background-color: var(--bg);
-    color: var(--fg1);
-    font-family: var(--font);
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 body {
-    padding: 0px;
-    margin: 0px;
+    background-color: var(--bg-base);
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.06) 0px, transparent 50%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
+/* App Container */
+.root {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
 .header {
-    font-size: 19.5px;
-    color: var(--fg);
-    box-shadow: 0px 0px 1px 0px var(--fg1);
-    padding: 15px;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 24px;
+    background: var(--bg-card);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    margin-bottom: 24px;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.5px;
+    box-shadow: var(--shadow-sm);
 }
 
+.header span.brand-dot {
+    color: var(--primary);
+    font-size: 24px;
+    line-height: 0;
+    margin-left: 2px;
+}
+
+.content {
+    flex: 1;
+}
+
+/* Flash Messages */
 .messages-s {
-    margin: 10px 0px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 .messages-s > .msg {
-    font-size: 17px;
-    margin: 5px 0px;
-    padding: 10px;
-    color: #fff;
-    border: 5px solid #fff;
-    border-left: 0px;
-    border-right: 0px;
-    width: 100vw;
-    max-width: calc( 100% - 20px );
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    backdrop-filter: blur(8px);
+    border: 1px solid transparent;
+    animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 .messages-s > .msg-green {
-    border-color: rgb(0, 192, 74);
+    background: var(--success-bg);
+    color: #34d399;
+    border-color: rgba(16, 185, 129, 0.3);
 }
 
 .messages-s > .msg-red {
-    border-color: rgb(250, 43, 32);
+    background: var(--danger-bg);
+    color: #f87171;
+    border-color: rgba(239, 68, 68, 0.3);
 }
 
 .messages-s .end-btn {
-    border: 0px;
-    padding: 0px;
-    margin: 2px 10px;
-    font-size: 26.5px;
+    background: transparent;
+    border: none;
+    color: inherit;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 0 4px;
+    opacity: 0.7;
+    transition: var(--transition);
+}
+
+.messages-s .end-btn:hover {
+    opacity: 1;
+}
+
+/* Modern Card Container */
+.shadow-card, .form {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+    transition: var(--transition);
 }
 
 .form {
-    box-shadow: 0px 0px 1px 0px var(--fg1);
-    width: 350px;
-    max-width: calc(100% - 50px);
-    padding: 25px;
-    margin: 25px auto;
+    max-width: 440px;
+    margin: 40px auto;
 }
 
+.form h1 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    color: var(--text-primary);
+}
+
+.form a {
+    color: var(--primary);
+    text-decoration: none;
+    font-size: 13.5px;
+    font-weight: 500;
+    display: inline-block;
+    margin-bottom: 16px;
+    transition: var(--transition);
+}
+
+.form a:hover {
+    text-decoration: underline;
+    color: #818cf8;
+}
+
+/* Forms & Inputs */
 .form > form,
 .form > form > .label {
     display: flex;
@@ -80,140 +204,112 @@ body {
 }
 
 .form > form > .label {
-    margin: 15px 5px;
+    margin-bottom: 18px;
 }
 
 .form > form > .label > label {
-    font-size: 16px;
-    margin: 2px 0px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 6px;
+    letter-spacing: 0.2px;
 }
 
-.form > form > .label > input,
-.form > form > .label > select,
-.form > form > .label > textarea {
-    font-size: 18.5px;
-    padding: 10px;
-    border: 1px solid var(--fg1);
+.form input[type="text"],
+.form input[type="email"],
+.form input[type="password"],
+.form input[type="number"],
+.form input[type="datetime-local"],
+.form select,
+.form textarea {
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-family: var(--font);
+    font-size: 14.5px;
+    padding: 12px 14px;
     outline: none;
-    border-radius: 2px;
+    transition: var(--transition);
 }
 
-.form > form > .label > input:focus ,
-.form > form > .label > textarea:focus {
-    box-shadow: 0px 0px 0px 2px var(--fg);
-    border: 1px solid transparent;
+.form input:focus,
+.form select:focus,
+.form textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px var(--primary-glow);
+    background: rgba(15, 23, 42, 0.9);
 }
 
-.form > form input[type="submit"], .btn{
-    padding: 7px 10px;
-    font-size: 17px;
-    margin: 10px 2px;
-    background-color: var(--bg);
-    color: var(--fg);
-    border: 1.5px solid var(--fg);
-    border-radius: 3px;
-    transition: 200ms;
+.errors p {
+    font-size: 12.5px;
+    color: #f87171;
+    margin-top: 4px;
 }
 
-.form > form input:disabled {
-    border: 2px solid var(--shade);
-    color: var(--shade);
-}
-
-.form > form input[type="submit"]:hover,
-.form > form input[type="submit"]:focus,
-.btn:hover, .btn:focus {
-    color: var(--bg);
-    background-color: var(--fg);
-    transition: 150ms;
+/* Buttons */
+button,
+input[type="submit"],
+.btn-a,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--radius-sm);
+    padding: 11px 20px;
+    border: none;
     cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
 }
 
-.form > form > .label > .errors {
-    margin: 3px 0px;
+input[type="submit"],
+button[type="submit"] {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 8px var(--primary-glow);
+    width: 100%;
+    margin-top: 10px;
 }
 
-.form > form > .label > .errors > p {
-    margin: 2px 0px;
+input[type="submit"]:hover,
+button[type="submit"]:hover {
+    background: var(--primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px var(--primary-glow);
 }
 
-.form > form > .label > .errors > p::before {
-    content: "*";
+/* Radio button & Statement toggles */
+.form input[name="income"],
+.form input[name="expense"] {
+    margin-top: 10px;
 }
 
-.form .note {
-    font-size: 15px;
+/* Footer */
+.footer {
+    margin-top: auto;
+    padding-top: 40px;
+    border-top: 1px solid var(--border-color);
+    font-size: 13px;
+    color: var(--text-muted);
 }
 
-.shadow-card {
-    padding: 20px;
-    margin: 20px auto;
-    width: calc(100% - 50px);
-    max-width: 850px;
-    border-radius: 10px;
-}
-
-.shadow-card,
-.shadow-card * {
-    background-color: #333;
-}
-
-.flex {
+.footer footer {
     display: flex;
-    flex-direction: column;
-}
-
-.flex-s {
-    display: flex;
-    flex-direction: row;
     justify-content: space-between;
     align-items: center;
 }
 
-.w-btn {
-    color: #fff !important;
-    border-color: #fff !important;
-    font-size: 17px;
-    padding: 15px 30px;
+.footer a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    margin-left: 14px;
+    transition: var(--transition);
 }
 
-.w-btn:hover, .w-btn:focus {
-    background-color: #fff !important;
-    color: #000 !important;
-}
-
-.footer {
-    width: calc( 100% - 100px );
-    border-top: 0.5px solid var(--fg1);
-    padding: 50px;
-    margin-top: 50px;
-}
-
-.footer > footer {
-    max-width: 1250px;
-    margin: auto;
-    display: flex;
-    flex-wrap: wrap;
-    flex-direction: row;
-    justify-content: space-between;
-}
-
-.footer > footer > .part {
-    margin: 10px 20px;
-}
-
-.footer > footer > .part > .head {
-    font-size: 25px;
-}
-
-
-form .delete {
-    border-color: rgb(255, 19, 19) !important;
-    color: rgb(255, 43, 43) !important;
-}
-
-form .delete:hover,
-form .delete:focus {
-    background-color: rgb(255, 19, 19) !important;
-    color: #fff !important;
+.footer a:hover {
+    color: var(--primary);
 }

@@ -5,9 +5,9 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {% if title %}
-    <title>{{ title }}</title>
+    <title>{{ title }} - FinTrack Pro</title>
     {% else %}
-    <title>Expense-Tracker</title>
+    <title>FinTrack Pro - Modern Expense & Wealth Management</title>
     {% endif %}
 
     <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
@@ -24,42 +24,39 @@
 <body>
     <div class="root">
         <header class="header" translate="no">
-            Expense-Tracker
+            <a href="{{ url_for('Home.home_index') }}">
+                <span class="logo-badge">PRO</span>
+                <span>FinTrack<span style="color: var(--primary);">.io</span></span>
+            </a>
+            <div style="font-size: 13px; color: var(--text-muted); font-weight: 500;">
+                Enterprise FinTech Suite
+            </div>
         </header>
+
         {% with msgs = get_flashed_messages(with_categories=true) %}
             {% if msgs %}
             <div class="messages-s">
                 {% for cat, msg in msgs %}
                     <div class="msg msg-{{cat}}">
                         <span>{{msg}}</span>
-                        <button type="button" class="end-btn" onclick="remove_message(this)" title="Close this message">&times;</button>
+                        <button type="button" class="end-btn" onclick="remove_message(this)" title="Close">&times;</button>
                     </div>
                 {% endfor %}
             </div>
             {% endif %}
         {% endwith %}
+
         <div class="content">
             {% block body_before %}
             {% endblock %}
             {% block body %}
             {% endblock %}
         </div>
+
         {% if footer is true %}
         <div class="footer">
             <footer>
-                <div class="part">
-                    <div class="head">Expense Tracker</div>
-                    <div class="body">
-                        <p>&copy; 2022 - All rights reserved.</p>
-                    </div>
-                </div>
-
-                <div class="part">
-                    <div class="body" style="display: flex;flex-direction: row; flex-wrap: wrap;">
-                        <a href="#" class="btn w-btn" style="display: block;">About us</a>
-                        <a href="#" class="btn w-btn" style="display: block;">Contact us</a>
-                    </div>
-                </div>
+                <p>&copy; 2026 FinTrack Pro — Software Quality Engineering Capstone Project</p>
             </footer>
         </div>
         {% endif %}

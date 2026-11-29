@@ -19,9 +19,9 @@ def driver():
 
 @pytest.fixture
 def unique_user():
-    """generate unique user credentials fr test runs. """
-    suffix = int(int.time()*100) % 1000000
+    """generate unique user credentials fr test runs."""
+    suffix = int(time.time() * 100) % 1000000
     email = f"user_{suffix}@testfinance.com"
     password = f"SecurePass_{suffix}"
     name = f"User{suffix}"
-    return {"email" : email, "password" : password, "name" : name}
+    return {"email": email, "password": password, "name": name}
