@@ -5,10 +5,11 @@
 
 ### 1. Executive Summary & Overview
 - **Project Title:** UI & Functional Test Automation using Pytest, Selenium WebDriver, and GitHub CI/CD
+- **Group Members:** Ali Asif (`@Ali199012`, `f223710@cfd.nu.edu.pk`) & Ali Raza (`@aliraza-cmd`, `devaliraza74@gmail.com`)
 - **Application Under Test (AUT):** Enterprise-grade FinTech Web Application (Expense Tracker)
 - **Tech Stack:** Python 3.12, Flask, SQLAlchemy, Pytest 9.2, Selenium 4.x, Chrome/Firefox Headless Drivers, GitHub Actions.
 - **Test Architecture:** Page Object Model (POM) + Factory Design Pattern (`DriverFactory`).
-- **Overall Status:** **100% Passed (19/19 Tests Green)**.
+- **Overall Status:** **100% Passed (38/38 Tests Green: 34 Unit + 4 Selenium UI)**.
 
 ---
 
@@ -17,7 +18,7 @@
 ```mermaid
 flowchart TD
     subgraph Test Layer
-        UT["Unit Tests (15 tests)<br>Boundary Value Analysis"]
+        UT["Unit Tests (34 tests)<br>BVA, Routes, Forms & Balance Logic"]
         UI["Selenium E2E Tests (4 tests)<br>Smoke & Regression"]
     end
 
@@ -72,7 +73,21 @@ flowchart TD
 | TC-UNIT-14 | Arithmetic | Cumulative net balance calculation | Multi-transaction list | **PASS** |
 | TC-UNIT-15 | Boundary | Zero balance boundary check | +$500.00, -$500.00 | **PASS** |
 
-#### B. Selenium End-to-End UI Tests (`tests/ui/test_expense_ui.py`)
+#### B. Application Route, WTForms & Database Unit Tests (`tests/unit_tests/test_app_logic.py`)
+| Test ID | Test Category | Description | Input / Condition | Result |
+|---|---|---|---|---|
+| TC-APP-01 | Access Control | Unauthenticated `/` redirect | No session | **PASS** |
+| TC-APP-02 | Positive | Registration & login session creation | Valid email & hashed password | **PASS** |
+| TC-APP-03 | Negative | Wrong password flash validation | Incorrect password | **PASS** |
+| TC-APP-04–09 | BVA / Negative | `AuthForm` email & password length boundaries | 7, 8, 30, 31 chars, invalid email | **PASS** |
+| TC-APP-10 | Positive | Income & expense DB balance integration | +1500.50, -250.25 -> 1250.25 | **PASS** |
+| TC-APP-11 | Negative | Unclassified statement rejection | Neither income nor expense clicked | **PASS** |
+| TC-APP-12–16 | BVA / Negative | `NewStatementForm` amount & description bounds | 0.0001, 0, -50, 4 chars, 5 chars | **PASS** |
+| TC-APP-17 | Error Boundary | Non-existent statement ID lookup | `/statement/nonexistent_id_9999` -> 404 | **PASS** |
+| TC-APP-18 | Positive | Edit and delete statement persistence | Update to -100, then delete | **PASS** |
+| TC-APP-19 | Positive | CSV statements export endpoint | `GET /download-statements` (`text/csv`) | **PASS** |
+
+#### C. Selenium End-to-End UI Tests (`tests/ui/test_expense_ui.py`)
 | Test ID | Description | Journey / Actions | Verification | Result |
 |---|---|---|---|---|
 | TC-UI-01 | User Registration & Login | Register new dynamic user, authenticate | Redirect to dashboard, greeting visible, initial balance = 0.0 | **PASS** |
