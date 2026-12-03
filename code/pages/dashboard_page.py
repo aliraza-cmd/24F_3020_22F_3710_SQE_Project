@@ -44,6 +44,14 @@ class DashboardPage(BasePage):
         """Click 'View statements' button to navigate to statement history."""
         self.click(self.VIEW_STATEMENTS_LINK)
 
+    def click_settings(self):
+        """Click 'Settings' button to navigate to user settings."""
+        self.click(self.SETTINGS_LINK)
+
+    def click_first_statement(self):
+        """Click the most recent statement card to view/edit details."""
+        self.click(self.RECENT_STATEMENTS)
+
     def get_recent_statements_count(self) -> int:
         """Count statement cards visible on recent section."""
         elements = self.driver.find_elements(*self.RECENT_STATEMENTS)
