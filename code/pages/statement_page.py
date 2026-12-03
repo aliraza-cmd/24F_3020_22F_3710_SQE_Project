@@ -17,7 +17,9 @@ class StatementPage(BasePage):
     DATETIME_INPUT = (By.NAME, "datetime_data")
     INCOME_BUTTON = (By.NAME, "income")
     EXPENSE_BUTTON = (By.NAME, "expense")
+    DELETE_BUTTON = (By.NAME, "delete_statement")
     BACK_LINK = (By.XPATH, "//a[contains(text(), 'Back to Home')]")
+    FLASH_MESSAGE = (By.CLASS_NAME, "msg")
 
     def __init__(self, driver):
         super().__init__(driver)
@@ -59,3 +61,18 @@ class StatementPage(BasePage):
         self.enter_description(description)
         self.set_datetime()
         self.click(self.EXPENSE_BUTTON)
+
+    def update_as_expense(self, amount: float, description: str):
+        """Update an existing statement as an expense."""
+        self.enter_amount(amount)
+        self.enter_description(description)
+        self.click(self.EXPENSE_BUTTON)
+        self.find_visible(self.FLASH_MESSAGE)
+
+    def delete_statement(self):
+        """Delete the currently opened statement."""
+        self.click(self.DELETE_BUTTON)
+
+    def click_back_home(self):
+        """Return to dashboard."""
+        self.click(self.BACK_LINK)

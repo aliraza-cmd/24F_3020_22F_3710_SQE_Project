@@ -8,8 +8,8 @@ Automated unit and browser UI testing framework built with **pytest**, **Seleniu
 
 | Member | Name | GitHub | Email | Responsibilities |
 |---|---|---|---|---|
-| **Member 1** | **Ali Asif** | [`@Ali199012`](https://github.com/Ali199012) | `f223710@cfd.nu.edu.pk` | Application-level unit & boundary tests (Flask routes, WTForms, SQLAlchemy balance logic), Issue templates, and project documentation |
-| **Member 2** | **Ali Raza** | [`@aliraza-cmd`](https://github.com/aliraza-cmd) | `devaliraza74@gmail.com` | Application integration, `DriverFactory` & `BasePage` POM architecture, Selenium E2E UI tests, UI currency localization, and CI pipeline |
+| **Member 1** | **Ali Asif** | [`@Ali199012`](https://github.com/Ali199012) | `f223710@cfd.nu.edu.pk` | Flask route/WTForms/Settings/Filter unit tests (34 tests), `StatementsHistoryPage` & `SettingsPage` POMs, Statement CRUD/Filter/Logout UI tests, documentation & Viva Guide |
+| **Member 2** | **Ali Raza** | [`@aliraza-cmd`](https://github.com/aliraza-cmd) | `devaliraza74@gmail.com` | Application integration & PKR localization, `DriverFactory` & `BasePage` POM architecture, Core Auth/Transaction UI tests, Utility unit tests (15 tests), and CI pipeline |
 
 ---
 
@@ -32,20 +32,25 @@ Automated unit and browser UI testing framework built with **pytest**, **Seleniu
 │   │   ├── base_page.py                  # Explicit waits (WebDriverWait) & reusable actions
 │   │   ├── auth_page.py                  # Login / Registration page object
 │   │   ├── dashboard_page.py             # Dashboard balance & navigation page object
-│   │   └── statement_page.py             # Add Income / Expense statement page object
+│   │   ├── statement_page.py             # Add / Edit / Delete statement page object
+│   │   ├── statements_history_page.py    # Statements history & type filter page object
+│   │   └── settings_page.py              # User settings & logout page object
 │   ├── tests/
 │   │   ├── conftest.py                   # Pytest fixtures (driver, unique_user)
 │   │   ├── unit_tests/
-│   │   │   ├── test_expense_logic.py     # Utility, Base64, BVA & arithmetic unit tests
-│   │   │   └── test_app_logic.py         # Flask route, WTForms, DB & CSV unit tests
+│   │   │   ├── test_expense_logic.py     # Utility, Base64, BVA & arithmetic unit tests (15)
+│   │   │   ├── test_app_logic.py         # Flask route, WTForms, DB & CSV unit tests (19)
+│   │   │   └── test_settings_and_filters.py # Settings, logout & filter unit tests (15)
 │   │   └── ui/
-│   │       └── test_expense_ui.py        # Selenium E2E tests (auth, income, expense, validation)
+│   │       ├── test_expense_ui.py        # Selenium E2E tests: auth, income, expense, validation (4)
+│   │       └── test_statements_and_settings_ui.py # E2E tests: filter, edit/delete, settings, logout (3)
 │   ├── main.py                           # Flask app entry point
 │   ├── pytest.ini                        # Pytest markers & configuration
 │   └── requirements.txt                  # Python dependencies
 ├── docs/
-│   ├── SQE_Project_Report.md             # SQE architecture & test execution report
-│   └── GITHUB_COLLABORATION.md           # Issue & PR tracking guide
+│   ├── SQE_Project_Report.md             # SQE architecture & test execution report (56 tests)
+│   ├── GITHUB_COLLABORATION.md           # Issue & PR tracking guide
+│   └── VIVA_GUIDE.md                     # 50/50 Viva defense guide for both members
 └── README.md                             # Project setup & usage guide
 ```
 
