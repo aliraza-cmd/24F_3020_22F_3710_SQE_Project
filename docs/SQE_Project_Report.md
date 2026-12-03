@@ -9,7 +9,7 @@
 - **Application Under Test (AUT):** Enterprise-grade FinTech Web Application (Expense Tracker)
 - **Tech Stack:** Python 3.12, Flask, SQLAlchemy, Pytest 9.2, Selenium 4.x, Chrome/Firefox Headless Drivers, GitHub Actions.
 - **Test Architecture:** Page Object Model (POM) + Factory Design Pattern (`DriverFactory`).
-- **Overall Status:** **100% Passed (38/38 Tests Green: 34 Unit + 4 Selenium UI)**.
+- **Overall Status:** **100% Passed (56/56 Tests Green: 49 Unit + 7 Selenium UI)**.
 
 ---
 
@@ -18,8 +18,8 @@
 ```mermaid
 flowchart TD
     subgraph Test Layer
-        UT["Unit Tests (34 tests)<br>BVA, Routes, Forms & Balance Logic"]
-        UI["Selenium E2E Tests (4 tests)<br>Smoke & Regression"]
+        UT["Unit Tests (49 tests)<br>BVA, Routes, Forms, Settings & Filters"]
+        UI["Selenium E2E Tests (7 tests)<br>Auth, CRUD, History Filter & Settings"]
     end
 
     subgraph Framework Layer
@@ -31,7 +31,9 @@ flowchart TD
     subgraph Page Object Model POM
         AP["AuthPage (/auth)"]
         DP["DashboardPage (/)"]
-        SP["StatementPage (/new)"]
+        SP["StatementPage (/new, /statement)"]
+        HP["StatementsHistoryPage (/statements)"]
+        STP["SettingsPage (/settings)"]
     end
 
     subgraph Application Under Test AUT
@@ -39,8 +41,8 @@ flowchart TD
     end
 
     UT --> APP
-    UI --> AP & DP & SP
-    AP & DP & SP --> BP
+    UI --> AP & DP & SP & HP & STP
+    AP & DP & SP & HP & STP --> BP
     BP --> DF
     DF --> CFG
     UI --> APP
@@ -87,13 +89,26 @@ flowchart TD
 | TC-APP-18 | Positive | Edit and delete statement persistence | Update to -100, then delete | **PASS** |
 | TC-APP-19 | Positive | CSV statements export endpoint | `GET /download-statements` (`text/csv`) | **PASS** |
 
-#### C. Selenium End-to-End UI Tests (`tests/ui/test_expense_ui.py`)
+#### C. Settings, Logout & Statement Filter Unit Tests (`tests/unit_tests/test_settings_and_filters.py`)
+| Test ID | Test Category | Description | Input / Condition | Result |
+|---|---|---|---|---|
+| TC-SET-01 | Positive | Display name update | Valid name `Ali Asif QA` | **PASS** |
+| TC-SET-02–06 | BVA / Negative | `SettingsForm1` name length bounds | 0, 3, 5, 45, 46 chars | **PASS** |
+| TC-SET-07–09 | Positive / Negative | Password update, same-password & wrong-password blocks | Old vs New vs Same password | **PASS** |
+| TC-SET-10 | Positive | Account deletion persistence | Confirm password & delete | **PASS** |
+| TC-SET-11 | Security | Logout clears session & protects `/` | `GET /auth/logout` -> 302 `/auth/` | **PASS** |
+| TC-SET-12–15 | Positive / BVA | `/statements` income/expense filter & invalid page bounds | `?t=income`, `?t=expense`, `?page=-1/invalid` | **PASS** |
+
+#### D. Selenium End-to-End UI Tests (`tests/ui/test_expense_ui.py` & `tests/ui/test_statements_and_settings_ui.py`)
 | Test ID | Description | Journey / Actions | Verification | Result |
 |---|---|---|---|---|
 | TC-UI-01 | User Registration & Login | Register new dynamic user, authenticate | Redirect to dashboard, greeting visible, initial balance = 0.0 | **PASS** |
-| TC-UI-02 | Add Income Statement | Navigate to `/new`, submit $1000 Salary | Dashboard net balance reflects $1000.00 | **PASS** |
-| TC-UI-03 | Add Expense Statement | Add $500 income then $150 expense | Net balance calculated accurately to $350.00 | **PASS** |
+| TC-UI-02 | Add Income Statement | Navigate to `/new`, submit 1000 Salary | Dashboard net balance reflects 1000.0 | **PASS** |
+| TC-UI-03 | Add Expense Statement | Add 500 income then 150 expense | Net balance calculated accurately to 350.0 | **PASS** |
 | TC-UI-04 | Form Input Validation | Submit empty transaction form | Client/server validation halts submit, remains on `/new` | **PASS** |
+| TC-UI-05 | Filter Statements History | Add income + expense, filter `/statements` via `#type` | Filtered list displays matching descriptions | **PASS** |
+| TC-UI-06 | Edit & Delete Statement UI | Open statement, convert to -200 expense, then delete | Balance updates to `-200.0` then resets to `0.0` | **PASS** |
+| TC-UI-07 | Settings Name & Logout | Update display name in `/settings/`, then Logout | Greeting updates & logout redirects to `/auth` | **PASS** |
 
 ---
 
