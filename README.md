@@ -94,7 +94,7 @@ pytest tests/unit_tests -v -m unit
 ```
 
 ### 2. Run Selenium UI Tests
-Start the Flask server in one terminal (`cd code && python main.py`), then in another terminal run:
+The UI test fixture automatically starts the local Flask server in the background if it is not already running (or you can run `python main.py` manually in another terminal):
 
 ```bash
 cd code
@@ -106,10 +106,10 @@ pytest tests/ui -v -m ui
 $env:TEST_HEADLESS="false"; pytest tests/ui -v -m ui
 ```
 
-### 3. Generate HTML Test Report
+### 3. Run Full Test Suite & Generate HTML Report
 ```bash
 cd code
-pytest tests/ui -v -m ui --html=reports/ui_test_report.html --self-contained-html
+pytest -v --html=reports/final_report.html --self-contained-html
 ```
 
 ---

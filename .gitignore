@@ -23,9 +23,11 @@ code/reports/
 *.db
 code/app/*.sqlite3
 
-# Local drivers
+# Local drivers & Selenium cache
 drivers/
 code/drivers/
+se-metadata.json
+code/se-metadata.json
 
 # Personal notes (agar aap learnings.txt commit nahi karna chahte)
 learnings.txt

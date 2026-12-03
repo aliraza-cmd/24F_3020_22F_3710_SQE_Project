@@ -70,10 +70,10 @@ flowchart TD
 | TC-UNIT-07-09 | Roundtrip | Base64 encode & decode fidelity | Plain strings & special chars | **PASS** |
 | TC-UNIT-10 | Negative | Base64 invalid corrupted input | Corrupted Base64 string | **PASS** |
 | TC-UNIT-11 | Boundary | Base64 empty string input | `""` | **PASS** |
-| TC-UNIT-12 | Arithmetic | Positive income addition | +$1500.00 | **PASS** |
-| TC-UNIT-13 | Arithmetic | Expense negation logic | -$350.50 | **PASS** |
+| TC-UNIT-12 | Arithmetic | Positive income addition | +Rs. 1500.00 | **PASS** |
+| TC-UNIT-13 | Arithmetic | Expense negation logic | -Rs. 350.50 | **PASS** |
 | TC-UNIT-14 | Arithmetic | Cumulative net balance calculation | Multi-transaction list | **PASS** |
-| TC-UNIT-15 | Boundary | Zero balance boundary check | +$500.00, -$500.00 | **PASS** |
+| TC-UNIT-15 | Boundary | Zero balance boundary check | +Rs. 500.00, -Rs. 500.00 | **PASS** |
 
 #### B. Application Route, WTForms & Database Unit Tests (`tests/unit_tests/test_app_logic.py`)
 | Test ID | Test Category | Description | Input / Condition | Result |
