@@ -41,3 +41,47 @@
 > * *`test_05` logs income & expense, opens `/statements`, selects `income` and `expense` in the `#type` dropdown, and verifies filtered descriptions.*  
 > * *`test_06` opens an existing statement from the dashboard, updates it from Rs. 800 income to Rs. 200 expense, verifies balance becomes `-200.0`, then deletes it and verifies balance resets to `0.0`.*  
 > * *`test_07` updates the user's display name in `/settings/`, verifies the dashboard greeting updates, then logs out and asserts redirect to `/auth`."*
+
+---
+
+## 3. Ali Raza's Viva Questions & Crisp Answers
+
+### Q1: Why did you use the Page Object Model (POM) and `BasePage`?
+> **Answer**:  
+> *"POM separates page locators and browser actions (`code/pages/`) from test assertions (`code/tests/ui/`). All page classes inherit from `BasePage`, which wraps Selenium's `WebDriverWait` and `expected_conditions` so we never use `time.sleep()`. If a UI button locator changes later, we update it in one page class instead of fixing every test."*
+
+### Q2: How does `DriverFactory` make the framework scalable?
+> **Answer**:  
+> *"`DriverFactory` (`code/framework/driver_factory.py`) uses the Factory Pattern to create Chrome or Firefox drivers in either headless or visible mode using environment variables (`TEST_BROWSER`, `TEST_HEADLESS`) defined in `config.py`. This lets the same test suite run locally with a visible browser and in GitHub Actions with headless Chrome."*
+
+### Q3: How do you handle test isolation and running UI tests smoothly?
+> **Answer**:  
+> *"In `code/tests/conftest.py`, each test gets a fresh browser instance (`driver` fixture) and a unique user (`unique_user` fixture using UUIDs) so tests do not interfere with one another. The `ensure_app_server` fixture also starts the Flask app automatically in a background thread if port 5000 is not already listening."*
+
+### Q4: How does your GitHub Actions CI pipeline work?
+> **Answer**:  
+> *"`.github/workflows/sqe_pipeline.yml` runs automatically on every push and pull request to `main`. It sets up Python 3.12 and headless Google Chrome, runs all 49 unit tests, boots the Flask Expense Tracker in the background with a `curl` health check, runs all 7 Selenium UI tests, and uploads the generated HTML test reports as build artifacts."*
+
+---
+
+## 4. Beginner-Friendly Command Cheat Sheet
+
+Run these commands inside the `code` folder:
+
+```powershell
+# 1. Start the Expense Tracker web app manually (open http://127.0.0.1:5000)
+.\.venv\Scripts\python.exe main.py
+
+# 2. Run only Unit Tests (fast, no browser needed)
+.\.venv\Scripts\python.exe -m pytest tests/unit_tests -v -m unit
+
+# 3. Run only Selenium UI Tests (auto-starts server if needed)
+.\.venv\Scripts\python.exe -m pytest tests/ui -v -m ui
+
+# 4. Run Selenium UI Tests with visible Chrome window
+$env:TEST_HEADLESS="false"; .\.venv\Scripts\python.exe -m pytest tests/ui -v -m ui
+
+# 5. Run ALL 56 tests and generate an HTML report
+.\.venv\Scripts\python.exe -m pytest -v --html=reports/final_report.html --self-contained-html
+```
+
