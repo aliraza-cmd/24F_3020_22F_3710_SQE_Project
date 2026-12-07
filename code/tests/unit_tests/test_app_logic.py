@@ -1,4 +1,3 @@
-"""Application-level unit and integration tests for Expense Tracker routes, forms, and DB balance logic."""
 
 import datetime
 import re
