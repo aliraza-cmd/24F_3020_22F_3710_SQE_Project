@@ -1,13 +1,13 @@
 # GitHub Collaboration & Equal 50/50 Task Breakdown
 
 * **Repository**: `aliraza-cmd/24F_3020_22F_3710_SQE_Project`
-* **Group Members (Equal 50/50 Contribution)**:
+* **Group Members**:
   * **Member 1**: **Ali Asif** (`@Ali199012`, `f223710@cfd.nu.edu.pk`) — Application Routes, WTForms/Settings/Filter Unit Tests, Statement History & Settings POM/E2E UI Tests, Documentation & Viva Guide
   * **Member 2**: **Ali Raza** (`@aliraza-cmd`, `devaliraza74@gmail.com`) — App Integration & PKR Localization, `DriverFactory` & `BasePage` POM Architecture, Auth & Transaction E2E UI Tests, Utility Unit Tests, GitHub Actions CI Pipeline
 
 ---
 
-## 1. Equal Task Breakdown (8 GitHub Issues — 4 Each)
+## 1. Task Breakdown (8 GitHub Issues — 4 Each)
 
 | Issue # | Title | Assignee | Status |
 |---|---|---|---|
@@ -21,10 +21,3 @@
 | **#8** | `[TASK] Add StatementsHistoryPage & SettingsPage POMs and E2E Selenium tests for Edit/Delete/Filter/Logout` | `@Ali199012` | Completed (PR #2) |
 
 ---
-
-## 2. Branch & Pull Request Integration History
-
-| PR # | Branch | Author | Reviewer | Scope |
-|---|---|---|---|---|
-| **PR #1** | `feature/ali-asif-contributions` | `@Ali199012` | `@aliraza-cmd` | 19 App-level route/form/DB unit tests + Root README, Issue template, Docs |
-| **PR #2** | `feature/ali-asif-settings-and-history-tests` | `@Ali199012` | `@aliraza-cmd` | 15 Settings/Logout/Filter unit tests + 2 POM classes + 3 Selenium E2E tests + Viva Guide |
