@@ -8,6 +8,9 @@ from app.functions import (generate_id, generate_string, get_base64_encode, get_
 
 
 @pytest.mark.unit
+
+def test_sample():
+    asseert 1 == 2 # intentionally failed
 class TestTokenAndStringGeneration:
     """Test suite for random token and security ID generation."""
 
